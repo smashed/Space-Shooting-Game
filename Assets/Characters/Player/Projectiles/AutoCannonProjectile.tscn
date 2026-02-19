@@ -1,6 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://djpqe3vrrwh2d"]
+[gd_scene format=3 uid="uid://djpqe3vrrwh2d"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Player/Projectiles/AutoCannonProjectile.cs" id="1_trwmy"]
+[ext_resource type="Script" uid="uid://c4bviyuqq2u8d" path="res://Assets/Characters/Player/Projectiles/AutoCannonProjectile.cs" id="1_trwmy"]
 [ext_resource type="PackedScene" uid="uid://b1lwban56w5qf" path="res://Assets/Characters/ProjectileComponent.tscn" id="2_0kl0l"]
 [ext_resource type="Texture2D" uid="uid://cbg5bs2nyi1dl" path="res://Assets/Sprites/Characters/Player/Main Ship/Weapon/Weapon Projectiles/Main ship weapon - Projectile - Auto cannon bullet.png" id="3_883w6"]
 
@@ -44,24 +44,24 @@ animations = [{
 radius = 6.0
 height = 20.0
 
-[node name="AutoCannonProjectile" type="Area2D"]
+[node name="AutoCannonProjectile" type="Area2D" unique_id=2049056748]
 collision_layer = 2
 collision_mask = 20
 script = ExtResource("1_trwmy")
 
-[node name="ProjectileComponent" parent="." instance=ExtResource("2_0kl0l")]
+[node name="ProjectileComponent" parent="." unique_id=1912858350 instance=ExtResource("2_0kl0l")]
 collision_layer = 2
 collision_mask = 20
 isPlayer = true
 
-[node name="CollisionShape2D" parent="ProjectileComponent" index="0"]
+[node name="CollisionShape2D" parent="ProjectileComponent" index="0" unique_id=1486156111]
 position = Vector2(0, 1)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=823203561]
 sprite_frames = SubResource("SpriteFrames_yqcv8")
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=871263231]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_bbg55")
 

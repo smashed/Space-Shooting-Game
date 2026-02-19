@@ -1,6 +1,6 @@
-[gd_scene load_steps=13 format=3 uid="uid://de8d3w1dh00kn"]
+[gd_scene format=3 uid="uid://de8d3w1dh00kn"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Enemies/Fleet1/Projectiles/KlaedWaveProjectile.cs" id="1_864e3"]
+[ext_resource type="Script" uid="uid://b8bs2ob0cvst5" path="res://Assets/Characters/Enemies/Fleet1/Projectiles/KlaedWaveProjectile.cs" id="1_864e3"]
 [ext_resource type="PackedScene" uid="uid://b1lwban56w5qf" path="res://Assets/Characters/ProjectileComponent.tscn" id="1_xkpqe"]
 [ext_resource type="Texture2D" uid="uid://7ypw76qjfwcy" path="res://Assets/Sprites/Characters/Enemies/Fleet1/Weapon/Weapon Projectiles/Kla'ed - Wave.png" id="2_lsys2"]
 
@@ -60,31 +60,31 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pu3g0"]
 size = Vector2(36, 11)
 
-[node name="KlaedWaveProjectile" type="Area2D"]
+[node name="KlaedWaveProjectile" type="Area2D" unique_id=1942824642]
 rotation = 3.14159
 collision_layer = 8
 collision_mask = 17
 script = ExtResource("1_864e3")
 
-[node name="ProjectileComponent" parent="." instance=ExtResource("1_xkpqe")]
+[node name="ProjectileComponent" parent="." unique_id=914253205 instance=ExtResource("1_xkpqe")]
 collision_layer = 8
 collision_mask = 17
 projectileSpeed = 400.0
 
-[node name="CollisionShape2D" parent="ProjectileComponent" index="0"]
+[node name="CollisionShape2D" parent="ProjectileComponent" index="0" unique_id=1486156111]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_ke0dh")
 
-[node name="Timer" parent="ProjectileComponent" index="1"]
+[node name="Timer" parent="ProjectileComponent" index="1" unique_id=1993748972]
 wait_time = 4.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711963198]
 sprite_frames = SubResource("SpriteFrames_1lhot")
 autoplay = "default"
 frame = 4
 frame_progress = 0.542945
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1684280702]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_pu3g0")
 
