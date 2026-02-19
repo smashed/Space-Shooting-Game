@@ -1,18 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://b1lwban56w5qf"]
+[gd_scene format=3 uid="uid://b1lwban56w5qf"]
 
-[ext_resource type="Script" path="res://Assets/Characters/ProjectileComponent.cs" id="1_gn0a1"]
+[ext_resource type="Script" uid="uid://cr4m6o5pgons2" path="res://Assets/Characters/ProjectileComponent.cs" id="1_gn0a1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dftun"]
 radius = 6.0
 height = 20.0
 
-[node name="ProjectileComponent" type="Area2D"]
+[node name="ProjectileComponent" type="Area2D" unique_id=1308687139]
 script = ExtResource("1_gn0a1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1486156111]
 shape = SubResource("CapsuleShape2D_dftun")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1993748972]
 process_callback = 0
 wait_time = 2.0
 one_shot = true

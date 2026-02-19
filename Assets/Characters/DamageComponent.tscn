@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://clqwujlqaedrw"]
+[gd_scene format=3 uid="uid://clqwujlqaedrw"]
 
-[ext_resource type="Script" path="res://Assets/Characters/DamageComponent.cs" id="1_jyajg"]
+[ext_resource type="Script" uid="uid://deee52yij62t7" path="res://Assets/Characters/DamageComponent.cs" id="1_jyajg"]
 
-[node name="DamageComponent" type="Node2D"]
+[node name="DamageComponent" type="Node2D" unique_id=449124086]
 script = ExtResource("1_jyajg")

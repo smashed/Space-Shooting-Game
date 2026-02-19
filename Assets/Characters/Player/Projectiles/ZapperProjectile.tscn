@@ -1,6 +1,6 @@
-[gd_scene load_steps=15 format=3 uid="uid://c17nxwucfycq2"]
+[gd_scene format=3 uid="uid://c17nxwucfycq2"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Player/Projectiles/ZapperProjectile.cs" id="1_432q2"]
+[ext_resource type="Script" uid="uid://b0kpncfw2q4g8" path="res://Assets/Characters/Player/Projectiles/ZapperProjectile.cs" id="1_432q2"]
 [ext_resource type="PackedScene" uid="uid://b1lwban56w5qf" path="res://Assets/Characters/ProjectileComponent.tscn" id="2_s6ghm"]
 [ext_resource type="Texture2D" uid="uid://dvult071unqla" path="res://Assets/Sprites/Characters/Player/Main Ship/Weapon/Weapon Projectiles/Main ship weapon - Projectile - Zapper.png" id="3_12fw8"]
 
@@ -74,27 +74,27 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p64nw"]
 size = Vector2(8, 32)
 
-[node name="ZapperProjectile" type="Area2D"]
+[node name="ZapperProjectile" type="Area2D" unique_id=886655226]
 collision_layer = 2
 collision_mask = 20
 script = ExtResource("1_432q2")
 
-[node name="projectile" parent="." instance=ExtResource("2_s6ghm")]
+[node name="projectile" parent="." unique_id=1682590108 instance=ExtResource("2_s6ghm")]
 collision_layer = 2
 collision_mask = 20
 damageAmount = 15.0
 isPlayer = true
 
-[node name="CollisionShape2D" parent="projectile" index="0"]
+[node name="CollisionShape2D" parent="projectile" index="0" unique_id=1486156111]
 shape = SubResource("RectangleShape2D_ajiue")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1956298685]
 sprite_frames = SubResource("SpriteFrames_uyvvy")
 autoplay = "default"
 frame = 4
 frame_progress = 0.287932
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589424579]
 shape = SubResource("RectangleShape2D_p64nw")
 
 [editable path="projectile"]

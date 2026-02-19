@@ -1,6 +1,6 @@
-[gd_scene load_steps=54 format=3 uid="uid://dwkimkd752wjt"]
+[gd_scene format=3 uid="uid://dwkimkd752wjt"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Player/Ship/ShipEngine.cs" id="1_atw1t"]
+[ext_resource type="Script" uid="uid://duiy8lsw2ehr5" path="res://Assets/Characters/Player/Ship/ShipEngine.cs" id="1_atw1t"]
 [ext_resource type="Texture2D" uid="uid://cy2gfjop5v8ox" path="res://Assets/Sprites/Characters/Player/Main Ship/Engine/Engine Effects/Main Ship - Engines - Base Engine - Idle.png" id="2_g4x6v"]
 [ext_resource type="Texture2D" uid="uid://dyleo748337r7" path="res://Assets/Sprites/Characters/Player/Main Ship/Engine/Engine Effects/Main Ship - Engines - Base Engine - Powering.png" id="3_gf2qf"]
 [ext_resource type="Texture2D" uid="uid://cmlvili2lb7lt" path="res://Assets/Sprites/Characters/Player/Main Ship/Engine/Main Ship - Engines - Base Engine.png" id="4_dbk5r"]
@@ -318,46 +318,46 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Ship Engine" type="Node2D"]
+[node name="Ship Engine" type="Node2D" unique_id=1490728378]
 script = ExtResource("1_atw1t")
 
-[node name="Base" type="Node2D" parent="."]
+[node name="Base" type="Node2D" parent="." unique_id=537674307]
 
-[node name="Base Engine Thrusters" type="AnimatedSprite2D" parent="Base"]
+[node name="Base Engine Thrusters" type="AnimatedSprite2D" parent="Base" unique_id=973176903]
 sprite_frames = SubResource("SpriteFrames_jers3")
 animation = &"Powering"
 
-[node name="Base Engine" type="Sprite2D" parent="Base"]
+[node name="Base Engine" type="Sprite2D" parent="Base" unique_id=1094556744]
 texture = ExtResource("4_dbk5r")
 
-[node name="Big Pulse" type="Node2D" parent="."]
+[node name="Big Pulse" type="Node2D" parent="." unique_id=1626379800]
 visible = false
 
-[node name="Big Pulse Engine Thrusters" type="AnimatedSprite2D" parent="Big Pulse"]
+[node name="Big Pulse Engine Thrusters" type="AnimatedSprite2D" parent="Big Pulse" unique_id=1032344260]
 sprite_frames = SubResource("SpriteFrames_o7xsg")
 animation = &"Powering"
 
-[node name="Big Pulse Engine" type="Sprite2D" parent="Big Pulse"]
+[node name="Big Pulse Engine" type="Sprite2D" parent="Big Pulse" unique_id=436474162]
 texture = ExtResource("7_twag2")
 
-[node name="Burst" type="Node2D" parent="."]
+[node name="Burst" type="Node2D" parent="." unique_id=74759]
 visible = false
 
-[node name="Burst Engine Thrusters" type="AnimatedSprite2D" parent="Burst"]
+[node name="Burst Engine Thrusters" type="AnimatedSprite2D" parent="Burst" unique_id=157598079]
 sprite_frames = SubResource("SpriteFrames_d3r3c")
 animation = &"Idle"
 frame_progress = 0.807637
 
-[node name="Burst Engine" type="Sprite2D" parent="Burst"]
+[node name="Burst Engine" type="Sprite2D" parent="Burst" unique_id=734785854]
 texture = ExtResource("10_uitvq")
 
-[node name="Supercharged" type="Node2D" parent="."]
+[node name="Supercharged" type="Node2D" parent="." unique_id=832413680]
 visible = false
 
-[node name="Supercharged Engine Thrusters" type="AnimatedSprite2D" parent="Supercharged"]
+[node name="Supercharged Engine Thrusters" type="AnimatedSprite2D" parent="Supercharged" unique_id=1805763275]
 sprite_frames = SubResource("SpriteFrames_yx7n1")
 animation = &"Idle"
 frame_progress = 0.481085
 
-[node name="Supercharged Engine" type="Sprite2D" parent="Supercharged"]
+[node name="Supercharged Engine" type="Sprite2D" parent="Supercharged" unique_id=871849233]
 texture = ExtResource("13_baftp")

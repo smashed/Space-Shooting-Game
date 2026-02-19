@@ -1,6 +1,6 @@
-[gd_scene load_steps=92 format=3 uid="uid://dfi1je071bwdp"]
+[gd_scene format=3 uid="uid://dfi1je071bwdp"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Player/Player.cs" id="1_tr3r2"]
+[ext_resource type="Script" uid="uid://bsco15u0hgsg0" path="res://Assets/Characters/Player/Player.cs" id="1_tr3r2"]
 [ext_resource type="Texture2D" uid="uid://bjfjv4u2e80we" path="res://Assets/Sprites/Characters/Player/Main Ship/Base/Main Ship - Base - Damaged.png" id="2_i2nlv"]
 [ext_resource type="Texture2D" uid="uid://b1x3ngaytnh2x" path="res://Assets/Sprites/Characters/Player/Main Ship/Base/Main Ship - Base - Full health.png" id="2_rp5j7"]
 [ext_resource type="Texture2D" uid="uid://bj2bihicjcw6n" path="res://Assets/Sprites/Characters/Enemies/Fleet1/Base/Explode/Kla'ed - Torpedo Ship - Destruction.png" id="3_nxtvg"]
@@ -10,12 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://cstvx72ancmoc" path="res://Assets/Sprites/Characters/Player/Main Ship/Weapon/Main Ship - Weapons - Auto Cannon.png" id="9_a2bjx"]
 [ext_resource type="Texture2D" uid="uid://v005h2u4mqrf" path="res://Assets/Sprites/Characters/Player/Main Ship/Weapon/Main Ship - Weapons - Big Space Gun.png" id="10_e1ncr"]
 [ext_resource type="Texture2D" uid="uid://bv33s2ht70vp8" path="res://Assets/Sprites/Characters/Player/Main Ship/Weapon/Main Ship - Weapons - Rockets.png" id="11_vagkw"]
-[ext_resource type="Script" path="res://Assets/Characters/Player/Ship/ShipWeapons.cs" id="12_lk2re"]
+[ext_resource type="Script" uid="uid://b4ke72m6gdkt2" path="res://Assets/Characters/Player/Ship/ShipWeapons.cs" id="12_lk2re"]
 [ext_resource type="Texture2D" uid="uid://2badc73ylgad" path="res://Assets/Sprites/Characters/Player/Main Ship/Weapon/Main Ship - Weapons - Zapper.png" id="12_s2ahn"]
 [ext_resource type="PackedScene" uid="uid://cen1pxiwl2wqw" path="res://Assets/Characters/HealthComponent.tscn" id="13_08tgo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5s1p5"]
-radius = 16.6667
+radius = 16.66665
 height = 33.3333
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xrqpm"]
@@ -1098,22 +1098,24 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bk0m4"]
 _data = {
-"AutoCannonProjectile": SubResource("Animation_il1bd"),
-"BigSpaceGunProjectile": SubResource("Animation_fqy2f"),
-"Explode": SubResource("Animation_rf4fn"),
-"Idle": SubResource("Animation_18mu0"),
-"RESET": SubResource("Animation_uupg3"),
-"RocketProjectile": SubResource("Animation_mtn86"),
-"Thrusting": SubResource("Animation_78ncy"),
-"ZapperProjectile": SubResource("Animation_eymmn")
+&"AutoCannonProjectile": SubResource("Animation_il1bd"),
+&"BigSpaceGunProjectile": SubResource("Animation_fqy2f"),
+&"Explode": SubResource("Animation_rf4fn"),
+&"Idle": SubResource("Animation_18mu0"),
+&"RESET": SubResource("Animation_uupg3"),
+&"RocketProjectile": SubResource("Animation_mtn86"),
+&"Thrusting": SubResource("Animation_78ncy"),
+&"ZapperProjectile": SubResource("Animation_eymmn")
 }
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_bggn1"]
 input_0/name = "is_alive"
 input_0/auto_advance = false
+input_0/break_loop_at_end = false
 input_0/reset = true
 input_1/name = "is_dead"
 input_1/auto_advance = false
+input_1/break_loop_at_end = false
 input_1/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gbmpp"]
@@ -1125,9 +1127,11 @@ animation = &"Idle"
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_4dkvc"]
 input_0/name = "idle"
 input_0/auto_advance = false
+input_0/break_loop_at_end = false
 input_0/reset = true
 input_1/name = "is_moving"
 input_1/auto_advance = false
+input_1/break_loop_at_end = false
 input_1/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dqnpr"]
@@ -1135,6 +1139,7 @@ animation = &"Thrusting"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8ctc1"]
 graph_offset = Vector2(723.909, 30.8102)
+nodes/output/position = Vector2(1200, 80)
 nodes/Alive/node = SubResource("AnimationNodeTransition_bggn1")
 nodes/Alive/position = Vector2(1040, 80)
 nodes/Explode/node = SubResource("AnimationNodeAnimation_gbmpp")
@@ -1145,42 +1150,38 @@ nodes/Movement/node = SubResource("AnimationNodeTransition_4dkvc")
 nodes/Movement/position = Vector2(880, 40)
 nodes/Thrusting/node = SubResource("AnimationNodeAnimation_dqnpr")
 nodes/Thrusting/position = Vector2(700, 160)
-nodes/output/position = Vector2(1200, 80)
 node_connections = [&"output", 0, &"Alive", &"Alive", 0, &"Movement", &"Alive", 1, &"Explode", &"Movement", 0, &"Idle", &"Movement", 1, &"Thrusting"]
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1337510088]
 scale = Vector2(3, 3)
 collision_mask = 29
 motion_mode = 1
 script = ExtResource("1_tr3r2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1712809293]
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_5s1p5")
 
-[node name="ShipAnimatedSprite" type="AnimatedSprite2D" parent="."]
+[node name="ShipAnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1919129457]
 sprite_frames = SubResource("SpriteFrames_rgx2o")
 animation = &"Explode"
 
-[node name="Ship Engine" parent="." instance=ExtResource("6_45hn6")]
+[node name="Ship Engine" parent="." unique_id=555750427 instance=ExtResource("6_45hn6")]
 
-[node name="Ship Weapons" type="AnimatedSprite2D" parent="."]
+[node name="Ship Weapons" type="AnimatedSprite2D" parent="." unique_id=1764622191]
 sprite_frames = SubResource("SpriteFrames_1d6c8")
 animation = &"Auto Cannon"
 script = ExtResource("12_lk2re")
 
-[node name="HealthComponent" parent="." instance=ExtResource("13_08tgo")]
+[node name="HealthComponent" parent="." unique_id=1764221959 instance=ExtResource("13_08tgo")]
 MaxHealth = 100.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_bk0m4")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=917447385]
+libraries/ = SubResource("AnimationLibrary_bk0m4")
 
-[node name="AnimationMovement" type="AnimationTree" parent="."]
+[node name="AnimationMovement" type="AnimationTree" parent="." unique_id=1848092854]
 tree_root = SubResource("AnimationNodeBlendTree_8ctc1")
 anim_player = NodePath("../AnimationPlayer")
-active = true
 parameters/Alive/current_state = "is_alive"
 parameters/Alive/transition_request = ""
 parameters/Alive/current_index = 0
@@ -1188,7 +1189,7 @@ parameters/Movement/current_state = "idle"
 parameters/Movement/transition_request = ""
 parameters/Movement/current_index = 0
 
-[node name="BounceTimer" type="Timer" parent="."]
+[node name="BounceTimer" type="Timer" parent="." unique_id=121697793]
 wait_time = 0.2
 one_shot = true
 

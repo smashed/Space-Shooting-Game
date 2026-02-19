@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://b31l7ecgqwdng"]
+[gd_scene format=3 uid="uid://b31l7ecgqwdng"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Enemies/EnemyMovement.cs" id="1_fsn4q"]
+[ext_resource type="Script" uid="uid://b7ja3awbkdyla" path="res://Assets/Characters/Enemies/EnemyMovement.cs" id="1_fsn4q"]
 
-[node name="EnemyMovement" type="Node2D"]
+[node name="EnemyMovement" type="Node2D" unique_id=1249575046]
 script = ExtResource("1_fsn4q")
 
-[node name="MoveTimer" type="Timer" parent="."]
+[node name="MoveTimer" type="Timer" parent="." unique_id=28832246]
 one_shot = true
 
-[node name="CurveTimer" type="Timer" parent="."]
+[node name="CurveTimer" type="Timer" parent="." unique_id=883610632]
 autostart = true

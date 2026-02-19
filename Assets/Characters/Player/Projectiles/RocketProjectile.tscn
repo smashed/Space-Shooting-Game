@@ -1,6 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://dmgonb782mbvv"]
+[gd_scene format=3 uid="uid://dmgonb782mbvv"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Player/Projectiles/RocketProjectile.cs" id="1_dpp03"]
+[ext_resource type="Script" uid="uid://b85mrw7uyxee" path="res://Assets/Characters/Player/Projectiles/RocketProjectile.cs" id="1_dpp03"]
 [ext_resource type="PackedScene" uid="uid://b1lwban56w5qf" path="res://Assets/Characters/ProjectileComponent.tscn" id="2_rnnv4"]
 [ext_resource type="Texture2D" uid="uid://dsceifu2ds41u" path="res://Assets/Sprites/Characters/Player/Main Ship/Weapon/Weapon Projectiles/Main ship weapon - Projectile - Rocket.png" id="3_yqjn3"]
 
@@ -39,27 +39,27 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nrqdb"]
 size = Vector2(5.5, 16)
 
-[node name="RocketProjectile" type="Area2D"]
+[node name="RocketProjectile" type="Area2D" unique_id=1286420420]
 scale = Vector2(1.5, 1.5)
 collision_layer = 2
 collision_mask = 20
 script = ExtResource("1_dpp03")
 
-[node name="ProjectileComponent" parent="." instance=ExtResource("2_rnnv4")]
+[node name="ProjectileComponent" parent="." unique_id=1492948154 instance=ExtResource("2_rnnv4")]
 collision_layer = 2
 collision_mask = 20
 damageAmount = 5.0
 isPlayer = true
 
-[node name="CollisionShape2D" parent="ProjectileComponent" index="0"]
+[node name="CollisionShape2D" parent="ProjectileComponent" index="0" unique_id=1486156111]
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_dxjsr")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2011760551]
 sprite_frames = SubResource("SpriteFrames_ow5j2")
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2135802181]
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_nrqdb")
 

@@ -1,13 +1,13 @@
-[gd_scene load_steps=46 format=3 uid="uid://vwe4nakxnld2"]
+[gd_scene format=3 uid="uid://vwe4nakxnld2"]
 
-[ext_resource type="Script" path="res://Assets/Characters/Enemies/Fleet1/Ship/KlaedScout.cs" id="1_wcmmr"]
+[ext_resource type="Script" uid="uid://57pt84h0888r" path="res://Assets/Characters/Enemies/Fleet1/Ship/KlaedScout.cs" id="1_wcmmr"]
 [ext_resource type="Texture2D" uid="uid://dr31ox0jb14i8" path="res://Assets/Sprites/Characters/Enemies/Fleet1/Engine Effects/Kla'ed - Scout - Engine.png" id="2_6kojh"]
 [ext_resource type="Texture2D" uid="uid://waocjiseucdl" path="res://Assets/Sprites/Characters/Enemies/Fleet1/Base/Explode/Kla'ed - Scout - Destruction.png" id="3_mq7hm"]
 [ext_resource type="Texture2D" uid="uid://dixcqauh5qpgy" path="res://Assets/Sprites/Characters/Enemies/Fleet1/Base/Kla'ed - Scout - Base.png" id="4_q7iuu"]
 [ext_resource type="PackedScene" uid="uid://clqwujlqaedrw" path="res://Assets/Characters/DamageComponent.tscn" id="5_cofe1"]
 [ext_resource type="Texture2D" uid="uid://ds107atc2jbc8" path="res://Assets/Sprites/Characters/Enemies/Fleet1/Weapon/Kla'ed - Scout - Weapons.png" id="5_kwqm0"]
 [ext_resource type="PackedScene" uid="uid://cen1pxiwl2wqw" path="res://Assets/Characters/HealthComponent.tscn" id="6_byrki"]
-[ext_resource type="Script" path="res://Assets/Characters/Enemies/Fleet1/EnemyShipWeapons.cs" id="6_pguw1"]
+[ext_resource type="Script" uid="uid://cn76fln8j0oaw" path="res://Assets/Characters/Enemies/Fleet1/EnemyShipWeapons.cs" id="6_pguw1"]
 [ext_resource type="PackedScene" uid="uid://b31l7ecgqwdng" path="res://Assets/Characters/Enemies/EnemyMovement.tscn" id="7_p2p5i"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ab4lh"]
@@ -430,13 +430,13 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dfder"]
 _data = {
-"Explode": SubResource("Animation_xyhj7"),
-"KlaedWaveProjectile": SubResource("Animation_kcdng"),
-"RESET": SubResource("Animation_gju2n"),
-"Thrusting": SubResource("Animation_qlvk1")
+&"Explode": SubResource("Animation_xyhj7"),
+&"KlaedWaveProjectile": SubResource("Animation_kcdng"),
+&"RESET": SubResource("Animation_gju2n"),
+&"Thrusting": SubResource("Animation_qlvk1")
 }
 
-[node name="Klaed Scout" type="CharacterBody2D" groups=["Enemies"]]
+[node name="Klaed Scout" type="CharacterBody2D" unique_id=882198319 groups=["Enemies"]]
 rotation = 3.14159
 scale = Vector2(3, 3)
 collision_layer = 4
@@ -444,43 +444,39 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_wcmmr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2082272582]
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_ab4lh")
 
-[node name="Engine" type="AnimatedSprite2D" parent="."]
+[node name="Engine" type="AnimatedSprite2D" parent="." unique_id=1079054954]
 sprite_frames = SubResource("SpriteFrames_ug58y")
 autoplay = "default"
 
-[node name="Ship" type="AnimatedSprite2D" parent="."]
+[node name="Ship" type="AnimatedSprite2D" parent="." unique_id=160727282]
 sprite_frames = SubResource("SpriteFrames_1fico")
 animation = &"Ship"
 
-[node name="Ship Weapons" type="AnimatedSprite2D" parent="."]
+[node name="Ship Weapons" type="AnimatedSprite2D" parent="." unique_id=416932877]
 sprite_frames = SubResource("SpriteFrames_xb4gn")
 script = ExtResource("6_pguw1")
 
-[node name="EnemyMovement" parent="." instance=ExtResource("7_p2p5i")]
+[node name="EnemyMovement" parent="." unique_id=559360510 instance=ExtResource("7_p2p5i")]
 
-[node name="DamageComponent" parent="." instance=ExtResource("5_cofe1")]
+[node name="DamageComponent" parent="." unique_id=353992204 instance=ExtResource("5_cofe1")]
 
-[node name="HealthComponent" parent="." instance=ExtResource("6_byrki")]
+[node name="HealthComponent" parent="." unique_id=61153749 instance=ExtResource("6_byrki")]
 
-[node name="AnimationFire" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_dfder")
-}
+[node name="AnimationFire" type="AnimationPlayer" parent="." unique_id=771463568]
+libraries/ = SubResource("AnimationLibrary_dfder")
 
-[node name="AnimationExplosion" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_dfder")
-}
+[node name="AnimationExplosion" type="AnimationPlayer" parent="." unique_id=1687910327]
+libraries/ = SubResource("AnimationLibrary_dfder")
 
-[node name="BounceTimer" type="Timer" parent="."]
+[node name="BounceTimer" type="Timer" parent="." unique_id=966324755]
 wait_time = 0.2
 one_shot = true
 
-[node name="ShootTimer" type="Timer" parent="."]
+[node name="ShootTimer" type="Timer" parent="." unique_id=1939649883]
 one_shot = true
 
 [connection signal="Destroyed" from="DamageComponent" to="." method="OnShipDestroyed"]
